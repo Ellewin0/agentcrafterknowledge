@@ -32,6 +32,6 @@ This keeps the public website URL shallow enough for Agent Builder URL restricti
 
 ## Privacy reminder
 
-Because this site is public, do not add internal ECU policy text, student information, staff information, confidential material, restricted service procedures, or organisation-only documents to this page.
+Because this site is public, do not add internal policy text, student information, staff information, confidential material, restricted service procedures, or organisation-only documents to this page.
 
 Use this public page for general agent-building knowledge only.
