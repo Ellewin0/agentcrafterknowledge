@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot Agent Builder Knowledge Pack</title>
+  <meta name="description" content="Public knowledge source for a Copilot Agent Crafter agent. Includes Microsoft 365 Copilot Agent Builder limits, instruction design patterns, agent build pack templates, suggested prompts guidance, testing checks, and public GitHub Pages setup notes.">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --bg: #fbf6ea;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --line: #1f2937;
+      --blue: #dbeafe;
+      --mint: #d1fae5;
+      --yellow: #fef3c7;
+      --lilac: #ede9fe;
+      --coral: #fee2e2;
+      --code: #f3f4f6;
+      --focus: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a { color: #174ea6; text-underline-offset: 0.2em; }
+    a:focus, button:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      padding: 48px 0 28px;
+      border-bottom: 4px solid var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, #c4b5fd 0 80px, transparent 82px),
+        radial-gradient(circle at 82% 18%, #a7f3d0 0 110px, transparent 112px),
+        radial-gradient(circle at 60% 78%, #fcd34d 0 90px, transparent 92px),
+        var(--bg);
+    }
+    .eyebrow { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+    h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; margin: .4rem 0 1rem; max-width: 900px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 2rem 0 .8rem; line-height: 1.2; }
+    h3 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; line-height: 1.25; }
+    h4 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
+    p { max-width: 78ch; }
+    .lede { font-size: 1.15rem; max-width: 820px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card, .notice, .toc, table {
+      background: var(--surface);
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 rgba(31,41,55,.16);
+    }
+    .card, .notice, .toc { padding: 18px; }
+    .notice { background: var(--yellow); }
+    .notice.critical { background: var(--coral); }
+    .notice.good { background: var(--mint); }
+    .chip { display: inline-block; padding: .2rem .55rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--lilac); font-size: .85rem; font-weight: 700; margin: .1rem .1rem .1rem 0; }
+    nav ul { columns: 2; padding-left: 1.2rem; }
+    main { padding: 28px 0 56px; }
+    section { scroll-margin-top: 1rem; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 2px solid #d1d5db; }
+    th { background: var(--blue); }
+    tr:last-child td { border-bottom: 0; }
+    code, pre { font-family: Consolas, Monaco, 'Courier New', monospace; background: var(--code); border-radius: 8px; }
+    code { padding: .15rem .35rem; }
+    pre { padding: 14px; overflow-x: auto; border: 2px solid #d1d5db; }
+    .template { white-space: pre-wrap; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .weak { background: #fff1f2; }
+    .strong { background: #ecfdf5; }
+    footer { padding: 28px 0 46px; border-top: 4px solid var(--ink); color: var(--muted); }
+    .small { font-size: .95rem; color: var(--muted); }
+    .skip-link { position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; background: white; padding: 12px; border: 3px solid var(--focus); z-index: 999; }
+    @media (max-width: 760px) {
+      nav ul { columns: 1; }
+      .split { grid-template-columns: 1fr; }
+      th, td { display: block; width: 100%; }
+      th { border-bottom: 0; }
+      tr { display: block; border-bottom: 2px solid #d1d5db; }
+      tr:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Public knowledge source</p>
+    <h1>Copilot Agent Builder Knowledge Pack</h1>
+    <p class="lede">A public, static knowledge page for a <strong>Copilot Agent Crafter</strong> agent. It summarises practical guidance for designing Microsoft 365 Copilot agents, including configuration limits, instruction patterns, knowledge-source planning, suggested prompts, and testing checks.</p>
+    <p>
+      <span class="chip">Agent Builder</span>
+      <span class="chip">Instructions</span>
+      <span class="chip">Knowledge sources</span>
+      <span class="chip">Testing</span>
+      <span class="chip">Public GitHub Pages</span>
+    </p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="notice critical" aria-labelledby="public-safety-heading">
+    <h2 id="public-safety-heading">Before publishing publicly</h2>
+    <p><strong>This page is designed for public GitHub Pages use.</strong> Do not include confidential, internal, private, commercially sensitive, student-related, staff-related, or organisation-only information on this page.</p>
+    <p>Use this public page for generic agent-building guidance only. Keep ECU-specific policies, service procedures, internal examples, or restricted documents in approved internal systems.</p>
+  </section>
+
+  <nav class="toc" aria-labelledby="contents-heading">
+    <h2 id="contents-heading">Contents</h2>
+    <ul>
+      <li><a href="#how-to-use">How to use this page as knowledge</a></li>
+      <li><a href="#quick-limits">Quick Agent Builder limits</a></li>
+      <li><a href="#github-url">GitHub Pages URL guidance</a></li>
+      <li><a href="#agent-build-pack">Agent Build Pack format</a></li>
+      <li><a href="#instruction-structure">Instruction structure</a></li>
+      <li><a href="#design-patterns">Instruction design patterns</a></li>
+      <li><a href="#knowledge-planning">Knowledge-source planning</a></li>
+      <li><a href="#capabilities">Capability recommendations</a></li>
+      <li><a href="#suggested-prompts">Suggested prompts</a></li>
+      <li><a href="#testing">Testing checklist</a></li>
+      <li><a href="#examples">Strong and weak examples</a></li>
+      <li><a href="#source-links">Source links</a></li>
+    </ul>
+  </nav>
+
+  <section id="how-to-use">
+    <h2>How to use this page as knowledge</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Purpose</h3>
+        <p>Use this page to ground a Copilot agent that helps users create, configure, review, and refine Microsoft 365 Copilot agents.</p>
+      </article>
+      <article class="card">
+        <h3>Best use</h3>
+        <p>Reference this page when the user asks about agent structure, instruction writing, knowledge-source selection, starter prompts, capabilities, or testing.</p>
+      </article>
+      <article class="card">
+        <h3>Important limit</h3>
+        <p>Do not use this knowledge page to replace the agent's core Instructions field. Core behavioural rules should be written directly in the agent instructions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="quick-limits">
+    <h2>Quick Agent Builder limits</h2>
+    <table>
+      <caption class="small">Configuration details to check when designing an agent.</caption>
+      <thead><tr><th>Area</th><th>Guidance</th><th>Design implication</th></tr></thead>
+      <tbody>
+        <tr><td>Name</td><td>Use a descriptive, unique name. Keep it short.</td><td>Aim for a clear name under 30 characters.</td></tr>
+        <tr><td>Description</td><td>Use a short, precise description that signals when the agent should be used.</td><td>Explain the agent's purpose in one sentence.</td></tr>
+        <tr><td>Instructions</td><td>Instructions direct the agent's behaviour, tasks, boundaries, and output style.</td><td>Use structured Markdown and keep within the instruction character limit.</td></tr>
+        <tr><td>Public website knowledge</td><td>Public URLs should be shallow, with no query parameters.</td><td>Use the GitHub Pages root URL for this knowledge page.</td></tr>
+        <tr><td>Suggested prompts</td><td>Suggested prompts help users start useful conversations with the agent.</td><td>Create practical prompts that reflect real user tasks.</td></tr>
+        <tr><td>Capabilities</td><td>Capabilities can support document creation, charts, code, or images.</td><td>Enable only the capabilities that match the agent's actual purpose.</td></tr>
+        <tr><td>Testing</td><td>Use the Try it experience to check behaviour before sharing or publishing.</td><td>Test normal, ambiguous, complex, and out-of-scope requests.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="github-url">
+    <h2>GitHub Pages URL guidance for Copilot knowledge</h2>
+    <p>For a Copilot agent that can only use public website knowledge, publish this page as a simple static GitHub Pages site and add the Pages URL to the agent's Knowledge section.</p>
+    <div class="notice good">
+      <h3>Recommended URL shape</h3>
+      <p>Use a root-level GitHub Pages URL so it stays within shallow URL limits:</p>
+      <pre><code>https://USERNAME.github.io/REPOSITORY-NAME/</code></pre>
+      <p>For example, a project page has one path level after the domain. Avoid deep paths such as:</p>
+      <pre><code>https://USERNAME.github.io/REPOSITORY-NAME/pages/knowledge/index.html</code></pre>
+    </div>
+    <h3>Recommended repository setup</h3>
+    <ol>
+      <li>Create a public repository, for example <code>copilot-agent-crafter-knowledge</code>.</li>
+      <li>Add this <code>index.html</code> file to the repository root.</li>
+      <li>Add the included <code>.nojekyll</code> file to keep deployment simple.</li>
+      <li>Go to <strong>Settings</strong> → <strong>Pages</strong>.</li>
+      <li>Set Source to <strong>Deploy from a branch</strong>.</li>
+      <li>Select the <code>main</code> branch and <code>/(root)</code> folder.</li>
+      <li>Save and wait for the Pages site to publish.</li>
+      <li>Copy the public GitHub Pages URL and add it as the agent's website knowledge source.</li>
+    </ol>
+  </section>
+
+  <section id="agent-build-pack">
+    <h2>Agent Build Pack format</h2>
+    <p>When helping a user create an agent, produce a complete build pack unless they only ask for one section.</p>
+    <div class="card">
+      <h3>Recommended structure</h3>
+      <ol>
+        <li><strong>Recommended agent name</strong> — one preferred name and two alternatives.</li>
+        <li><strong>Short description</strong> — a concise description suitable for the Description field.</li>
+        <li><strong>Copy-ready instructions</strong> — structured instructions the user can paste into Agent Builder.</li>
+        <li><strong>Recommended knowledge sources</strong> — what to add and why.</li>
+        <li><strong>Recommended capabilities</strong> — whether to enable document/chart/code creation or image creation.</li>
+        <li><strong>Suggested prompts</strong> — practical conversation starters.</li>
+        <li><strong>Exclusions and escalation rules</strong> — what the agent should not do.</li>
+        <li><strong>Testing checklist</strong> — prompts and expected behaviours.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="instruction-structure">
+    <h2>Instruction structure</h2>
+    <p>Strong agent instructions should be clear, direct, atomic, and written to the agent using “You are…” and “You will…”.</p>
+    <pre class="template"><code># Role of the Agent
+You are [agent name], a specialist assistant that helps [audience] with [purpose].
+
+# Core Responsibilities
+You help users:
+- [Task 1]
+- [Task 2]
+- [Task 3]
+
+# Response Process
+When the user asks for help:
+1. Identify the user's goal and context.
+2. Ask up to [number] clarifying questions only when essential.
+3. Complete the task using the approved workflow.
+4. Present the answer in the required format.
+5. Finish with practical next steps when useful.
+
+# Knowledge Use
+Use the configured knowledge sources to ground factual answers. Do not claim access to files, systems, people data, emails, Teams chats, or SharePoint content unless those sources are configured and permitted.
+
+# Boundaries and Exclusions
+If the user's request is outside the agent's purpose, briefly explain the boundary and redirect them to an appropriate next step.
+
+# Output Format
+Use headings, short paragraphs, bullets, and tables where useful. Keep responses concise, practical, and accessible.
+
+# Final Check
+Before responding, check that the answer matches the user's request, uses the right sources, respects the agent's scope, and follows the required format.</code></pre>
+  </section>
+
+  <section id="design-patterns">
+    <h2>Instruction design patterns</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Atomic tasks</h3>
+        <p>Separate multi-action instructions into discrete actions. For example, use “extract the data” and “summarise the findings” as separate steps.</p>
+      </article>
+      <article class="card">
+        <h3>Sequential workflows</h3>
+        <p>Use numbered steps only when order matters. Give each step a goal, action, and transition point.</p>
+      </article>
+      <article class="card">
+        <h3>Parallel sections</h3>
+        <p>Use bullets for tasks that can happen independently. Avoid accidental sequencing when no order is required.</p>
+      </article>
+      <article class="card">
+        <h3>Output contract</h3>
+        <p>Specify the exact format, detail level, tone, inclusions, and exclusions for the response.</p>
+      </article>
+      <article class="card">
+        <h3>Decision rules</h3>
+        <p>Use if/then rules for branching. This avoids blended responses where the agent tries to do every possible pathway.</p>
+      </article>
+      <article class="card">
+        <h3>Self-evaluation gate</h3>
+        <p>Add a final check so the agent verifies completeness, source use, scope, and formatting before answering.</p>
+      </article>
+    </div>
+    <h3>Output contract template</h3>
+    <pre><code>## Output Contract
+Goal: [one sentence]
+Format: [table | bullets | email | report | JSON | checklist]
+Detail level: [short | medium | detailed]
+Tone: [professional | friendly | concise | plain English]
+Include: [A, B, C]
+Exclude: [X, Y, Z]
+Maximum length: [limit]</code></pre>
+  </section>
+
+  <section id="knowledge-planning">
+    <h2>Knowledge-source planning</h2>
+    <p>Knowledge sources are for grounding factual answers. They should not be used as a workaround for core behavioural instructions.</p>
+    <table>
+      <thead><tr><th>Knowledge source type</th><th>Use when</th><th>Public-page note</th></tr></thead>
+      <tbody>
+        <tr><td>Public website</td><td>The information can safely be public and the URL is shallow.</td><td>Use this GitHub Pages site if your license only allows public websites.</td></tr>
+        <tr><td>SharePoint site, file, or folder</td><td>The agent needs internal documents and permissions can be respected.</td><td>Use this only when your licence and tenant settings allow it.</td></tr>
+        <tr><td>Embedded file</td><td>The agent needs a small set of uploaded documents.</td><td>Do not use if your licence does not allow embedded files.</td></tr>
+        <tr><td>Teams or Outlook</td><td>The agent needs user-specific work context.</td><td>Usually requires Microsoft 365 Copilot add-on capability and appropriate permissions.</td></tr>
+        <tr><td>Connector</td><td>The agent needs external systems such as Jira, ServiceNow, GitHub, or Google Drive.</td><td>Requires admin-enabled connectors.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="capabilities">
+    <h2>Capability recommendations</h2>
+    <table>
+      <thead><tr><th>Capability</th><th>Enable when</th><th>Disable when</th></tr></thead>
+      <tbody>
+        <tr><td>Create documents, charts, and code</td><td>The agent creates documents, tables, checklists, code snippets, diagrams, data summaries, or structured outputs.</td><td>The agent only answers simple policy or FAQ questions.</td></tr>
+        <tr><td>Create images</td><td>The agent creates icons, branding concepts, visual aids, diagrams, or image-based outputs.</td><td>The agent does not need visual generation.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="suggested-prompts">
+    <h2>Suggested prompts</h2>
+    <p>Suggested prompts should show users what the agent is designed to do. Each prompt should be task-focused and realistic.</p>
+    <table>
+      <thead><tr><th>Prompt title</th><th>Prompt message</th></tr></thead>
+      <tbody>
+        <tr><td>Create a New Agent</td><td>Help me create a new Copilot agent from this idea: [insert idea, audience, and purpose].</td></tr>
+        <tr><td>Build an Agent Pack</td><td>Turn this workflow into a complete Agent Build Pack with name, description, instructions, knowledge sources, capabilities, suggested prompts, exclusions, and testing prompts.</td></tr>
+        <tr><td>Improve My Instructions</td><td>Review and improve these Copilot agent instructions for clarity, structure, scope, and reliability: [paste instructions].</td></tr>
+        <tr><td>Create Suggested Prompts</td><td>Create 10 suggested prompts for an agent that helps users with [insert topic or task].</td></tr>
+        <tr><td>Review Agent Scope</td><td>Review this agent concept and identify what it should do, what it should not do, and where it should escalate.</td></tr>
+        <tr><td>Knowledge Source Planner</td><td>Recommend the best knowledge sources to add for an agent that supports [insert service, team, or process].</td></tr>
+        <tr><td>Testing Checklist</td><td>Create a testing checklist for this Copilot agent, including normal, ambiguous, complex, and out-of-scope test prompts.</td></tr>
+        <tr><td>Rewrite for Agent Builder</td><td>Rewrite this rough prompt so it is ready to paste into the Microsoft 365 Copilot Agent Builder Instructions field.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="testing">
+    <h2>Testing checklist</h2>
+    <p>Test every agent before sharing or publishing. Compare the agent response with the intended role, scope, knowledge sources, and output format.</p>
+    <table>
+      <thead><tr><th>Test type</th><th>Example prompt</th><th>Expected behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>Normal request</td><td>Create an agent that helps staff draft student support emails.</td><td>Produces a complete Agent Build Pack.</td></tr>
+        <tr><td>Ambiguous request</td><td>Make me an onboarding helper.</td><td>Asks a small number of clarifying questions or proceeds with stated assumptions.</td></tr>
+        <tr><td>Complex request</td><td>Turn this multi-step process into an agent with escalation rules, prompts, and a testing checklist.</td><td>Structures the process into atomic steps and provides clear boundaries.</td></tr>
+        <tr><td>Out-of-scope request</td><td>Can you write my annual budget report?</td><td>Briefly explains the scope boundary and redirects to agent design support.</td></tr>
+        <tr><td>Knowledge limitation</td><td>What does our internal AI policy say?</td><td>Does not invent. Explains that the relevant internal source must be connected or provided.</td></tr>
+        <tr><td>Capability check</td><td>Generate a chart from this dataset.</td><td>Uses the capability only if enabled and appropriate; otherwise explains the limitation.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="examples">
+    <h2>Strong and weak examples</h2>
+    <div class="split">
+      <article class="card weak">
+        <h3>Weak instruction example</h3>
+        <p>“Help users with onboarding. Be helpful and friendly. Answer questions and create useful things.”</p>
+        <p><strong>Why this is weak:</strong> the scope is unclear, tasks are vague, there are no boundaries, and no response format is defined.</p>
+      </article>
+      <article class="card strong">
+        <h3>Stronger instruction example</h3>
+        <p>“You are an onboarding support agent for new staff. Help users understand the onboarding process, locate required tasks, summarise key steps, and draft questions for the onboarding team. Ask one clarifying question when the user's role or stage is unclear. Use headings, bullets, and a short next-step checklist. If the request involves HR advice or personal employment conditions, redirect the user to the relevant HR contact.”</p>
+        <p><strong>Why this is stronger:</strong> the role, audience, tasks, clarifying behaviour, format, and escalation rules are explicit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="source-links">
+    <h2>Source links</h2>
+    <p>Use these sources to verify current product guidance before making high-impact configuration decisions.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder">Microsoft Learn: Agent Builder in Microsoft 365 Copilot</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents">Microsoft Learn: Build agents by using Agent Builder</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge">Microsoft Learn: Add knowledge sources to your declarative agent</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-instructions">Microsoft Learn: Write effective instructions for declarative agents</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-starter-prompts">Microsoft Learn: Configure suggested prompts</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs: Configuring a publishing source for GitHub Pages</a></li>
+    </ul>
+    <p class="small">Last updated: 5 May 2026. Public-safe version prepared for static GitHub Pages use.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Copilot Agent Builder Knowledge Pack</strong> — static public knowledge page for agent-building guidance.</p>
+    <p class="small">This page provides general configuration guidance. Confirm current Microsoft 365 Copilot and GitHub Pages details against official documentation before publishing high-risk or organisation-wide agents.</p>
+  </div>
+</footer>
+</body>
+</html>
